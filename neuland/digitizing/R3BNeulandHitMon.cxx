@@ -25,8 +25,11 @@
 #include <fairlogger/Logger.h>
 #include <map>
 #include <numeric>
+#include <ranges>
 #include <string_view>
 #include <utility>
+
+constexpr auto MAX_N_PLANES = 60;
 
 R3BNeulandHitMon::R3BNeulandHitMon(std::string_view hits_name, const Option_t* option)
     : FairTask("R3B NeuLAND NeulandHit Monitor")
@@ -139,6 +142,9 @@ auto R3BNeulandHitMon::Init() -> InitStatus
     hT = data_monitor_.add_hist<TH1D>("hT", "Hit Delta T", timeBinN, time_para, time_para);
     hTNeigh = data_monitor_.add_hist<TH1D>("hTNeigh", "Hit Neigh Delta T", timeBinN, time_para, time_para);
 
+    hist_detect_counts_ =
+        data_monitor_.add_hist<TH1D>("hDetectCounts", "Hit Neigh Delta T", MAX_N_PLANES, -0.5, -0.5 + MAX_N_PLANES);
+
     return kSUCCESS;
 }
 
@@ -181,6 +187,15 @@ void R3BNeulandHitMon::Exec(Option_t* /*option*/)
         hist_energy_->Fill(hit.GetE());
         hist_x_->Fill(hit.GetPosition().X());
         hist_y_->Fill(hit.GetPosition().Y());
+    }
+    const auto max_z = std::ranges::min_element(
+        hits, [](const auto& left, const auto& right) -> bool { return left.GetPixel().Z() < right.GetPixel().Z(); });
+    if (max_z != hits.end())
+    {
+        for (const auto plane_id : std::views::iota(static_cast<int>(max_z->GetPixel().Z()), MAX_N_PLANES))
+        {
+            hist_detect_counts_->Fill(plane_id);
+        }
     }
 
     for (auto it1 = hits.begin(); it1 != hits.end(); it1++)

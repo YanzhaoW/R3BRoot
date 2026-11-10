@@ -80,6 +80,7 @@ class R3BNeulandHitMon : public FairTask
     TH2D* hist_pos_vs_energy_ = nullptr;
     TH2D* hdeltaEE = nullptr;
     TH1D* hist_beta_ = nullptr;
+    TH1D* hist_detect_counts_ = nullptr;
 
     ClassDefOverride(R3BNeulandHitMon, 0); // NOLINT
 };
