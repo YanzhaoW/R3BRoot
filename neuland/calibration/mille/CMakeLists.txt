@@ -19,7 +19,7 @@ target_include_directories(R3BMille PUBLIC ${Boost_INCLUDE_DIR})
 
 target_link_libraries(
     R3BMille
-    PUBLIC Boost::headers ROOT::Core
+    PUBLIC Boost::headers ROOT::Core Boost::process
     PRIVATE fmt::fmt range-v3::range-v3 magic_enum::magic_enum glaze::glaze
 )
 target_compile_definitions(R3BMille PRIVATE BOOST_PROCESS_USE_STD_FS=1)

@@ -12,7 +12,7 @@
  ******************************************************************************/
 
 #include "PedeLauncher.h"
-#include <boost/process/search_path.hpp>
+#include <boost/process/v1/search_path.hpp>
 #include <boost/process/v2/process.hpp>
 #include <boost/process/v2/start_dir.hpp>
 #include <boost/process/v2/stdio.hpp>
@@ -66,12 +66,12 @@ namespace R3B::Millepede
                     fmt::println("The pede program is closed successfully with the return value: {}", ret);
                 });
             ios_.run();
-            ios_.reset();
+            ios_.restart();
         }
         catch (std::exception& ex)
         {
             throw std::runtime_error(fmt::format("Error occurred when launching pede with \"{} {}\": \n {}",
-                                                 bp::search_path(executable_).string(),
+                                                 bp::v1::search_path(executable_).string(),
                                                  fmt::join(launch_args, " "),
                                                  ex.what()));
         }

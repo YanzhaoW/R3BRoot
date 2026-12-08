@@ -31,11 +31,11 @@ set(SRCS
     R3BNeulandNeutronReconstructionStatistics.cxx
 )
 set(HEADERS
-    multiplicity/R3BNeulandMultiplicityBayes.h
+    multiplicity/R3BNeulandMultiplicityCalorimetricPar.h
     multiplicity/R3BNeulandMultiplicityBayesPar.h
+    multiplicity/R3BNeulandMultiplicityBayes.h
     multiplicity/R3BNeulandMultiplicityBayesTrain.h
     multiplicity/R3BNeulandMultiplicityCalorimetric.h
-    multiplicity/R3BNeulandMultiplicityCalorimetricPar.h
     multiplicity/R3BNeulandMultiplicityCalorimetricTrain.h
     multiplicity/R3BNeulandMultiplicityCheat.h
     multiplicity/R3BNeulandMultiplicityFixed.h
