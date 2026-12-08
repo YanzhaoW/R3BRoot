@@ -213,10 +213,10 @@ set(HEADERS
     mwpcData/R3BMwpcHitData.h
     mwpcData/R3BMwpcMappedData.h
     mwpcData/R3BMwpcPoint.h
-    neulandData/R3BNeulandCalData.h
-    neulandData/R3BNeulandCluster.h
     neulandData/R3BNeulandHit.h
     neulandData/R3BNeulandHit2.h
+    neulandData/R3BNeulandCalData.h
+    neulandData/R3BNeulandCluster.h
     neulandData/R3BNeulandMultiplicity.h
     neulandData/R3BNeulandNeutron.h
     neulandData/R3BNeulandPoint.h
@@ -232,6 +232,7 @@ set(HEADERS
     pspData/R3BPspxHitData.h
     pspData/R3BPspxMappedData.h
     pspData/R3BPspxPrecalData.h
+    R3BDetectorList.h
     R3BDouble.h
     R3BHit.h
     R3BMCStack.h

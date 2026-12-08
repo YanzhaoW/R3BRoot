@@ -30,6 +30,7 @@ set(SRCS
 
 set(HEADERS
     NeulandParticleFilter.h
+    NeulandSimCalData.h
     R3BDigitizingChannel.h
     R3BDigitizingChannelMock.h
     R3BDigitizingPaddle.h

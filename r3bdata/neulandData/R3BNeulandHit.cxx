@@ -66,5 +66,3 @@ auto operator<<(std::ostream& os_stream, const R3BNeulandHit& hit) -> std::ostre
 }
 
 void R3BNeulandHit::Print(const Option_t* /*unused*/) const { std::cout << *this; }
-
-ClassImp(R3BNeulandHit)

@@ -13,7 +13,7 @@
 
 #pragma once
 
-#include "R3BNeulandCluster.h"
+#include "neulandData/R3BNeulandCluster.h"
 
 namespace Neuland
 {

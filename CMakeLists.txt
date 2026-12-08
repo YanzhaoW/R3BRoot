@@ -48,6 +48,7 @@ file(
     ${CMAKE_CURRENT_BINARY_DIR}/${CMAKE_INSTALL_LIBDIR}
 )
 set(CMAKE_INSTALL_RPATH ${BASE_DIR} ${BASE_DIR}/${relDir})
+set(R3BROOT_SOURCE_DIR ${PROJECT_SOURCE_DIR})
 
 option(BUILD_LAND_DIR "Build old land module" ON)
 option(WITH_DOX "Generate doxygen documentation" OFF)
@@ -245,19 +246,20 @@ if("${FairRoot_VERSION}" VERSION_GREATER 18.6.4)
     list(
         APPEND
         boost_dependencies
-        thread
-        system
-        timer
-        program_options
-        random
-        filesystem
+        atomic
         chrono
         exception
+        filesystem
         iostreams
+        log
+        process
+        program_options
+        random
         regex
         serialization
-        log
-        atomic)
+        system
+        thread
+        timer)
 
     find_package2(
         PUBLIC
