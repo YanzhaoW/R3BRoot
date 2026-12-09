@@ -250,6 +250,7 @@ if("${FairRoot_VERSION}" VERSION_GREATER 18.6.4)
         chrono
         exception
         filesystem
+        headers
         iostreams
         log
         process
@@ -257,7 +258,6 @@ if("${FairRoot_VERSION}" VERSION_GREATER 18.6.4)
         random
         regex
         serialization
-        system
         thread
         timer)
 
