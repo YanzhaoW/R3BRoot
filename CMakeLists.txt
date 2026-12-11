@@ -49,6 +49,7 @@ file(
 )
 set(CMAKE_INSTALL_RPATH ${BASE_DIR} ${BASE_DIR}/${relDir})
 set(R3BROOT_SOURCE_DIR ${PROJECT_SOURCE_DIR})
+set(R3BROOT_BINARY_DIR ${PROJECT_BINARY_DIR})
 
 option(BUILD_LAND_DIR "Build old land module" ON)
 option(WITH_DOX "Generate doxygen documentation" OFF)
