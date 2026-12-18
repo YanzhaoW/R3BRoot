@@ -52,7 +52,7 @@ void Config()
     // FairFastSimRunConfiguration* runConfiguration = new FairFastSimRunConfiguration(
     // "geomRoot", "QGSP_BERT_EMV", "stepLimiter+specialCuts+specialControls", specialStacking, mtMode);
     auto* runConfiguration = new TG4RunConfiguration(
-        "geomRoot", "QGSP_INCLXX_EMV", "stepLimiter+specialCuts+specialControls", specialStacking, mtMode);
+        "geomRoot", "QGSP_BERT_EMV", "stepLimiter+specialCuts+specialControls", specialStacking, mtMode);
 
     // Create the G4 VMC
     auto* geant4 = new TGeant4("TGeant4", "The Geant4 Monte Carlo", runConfiguration);

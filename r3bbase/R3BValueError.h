@@ -55,6 +55,12 @@ namespace R3B
             : ValueError{ val, DataType{} }
         {
         }
+
+        template <typename InputDataType>
+        constexpr explicit ValueError(InputDataType val)
+            : ValueError{ static_cast<DataType>(val), DataType{} }
+        {
+        }
         // ValueError(const DataType& val, const DataType& err)
         //     : value{ val }
         //     , error{ err }

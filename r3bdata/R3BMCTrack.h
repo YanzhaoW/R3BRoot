@@ -14,12 +14,12 @@
 #ifndef R3BMCTRACK_H
 #define R3BMCTRACK_H
 
-#include "Math/Vector4D.h"
 #include "R3BDetectorList.h"
-#include "TLorentzVector.h"
 #include "TObject.h"
 #include "TParticle.h"
-#include "TVector3.h"
+#include <Math/Vector4Dfwd.h>
+#include <Rtypes.h>
+#include <RtypesCore.h>
 #include <array>
 
 class R3BMCTrack : public TObject
